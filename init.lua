@@ -17,9 +17,12 @@ vim.opt.rtp:prepend(lazypath)
 -- Setup lazy.nvim
 require("options")
 require("keymaps")
+require("lsp")
 require("lazy").setup({
     spec = {
         { import = "plugins" },
     },
-    checker = { enabled = true },
+    checker = { enabled = true, notify = false },
 })
+
+require("rust_pilot_lsp").setup()

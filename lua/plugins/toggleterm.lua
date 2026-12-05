@@ -1,11 +1,10 @@
 return {
     "akinsho/toggleterm.nvim",
-
-    config = function()
-        require("toggleterm").setup({
-            start_in_insert = false
-        })
-        vim.keymap.set("n", "<leader>`", ":ToggleTerm size=10 direction=horizontal<CR>", { desc = "Open Bottom Terminal", silent = true })  -- Space `
-        vim.keymap.set("t", "<esc>", [[<C-\><C-n>]], {})
-    end
+    cmd = "ToggleTerm",
+    keys = {
+        { "<leader>`", "<Cmd>ToggleTerm size=10 direction=horizontal<CR>", desc = "Open Bottom Terminal" },
+    },
+    opts = {
+        start_in_insert = false,
+    },
 }

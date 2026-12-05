@@ -1,49 +1,26 @@
 return {
-    {
-        "WhoIsSethDaniel/mason-tool-installer.nvim",
-        dependencies = { "mason-org/mason.nvim" },
-
-        config = function()
-            require("mason-tool-installer").setup({
-                ensure_installed = {
-                    "lua-language-server",
-                    "clangd",
-                    "pyright",
-                    "typescript-language-server",
-                    "html-lsp",
-                    "css-lsp",
-                    "stylua",
-                    "clang-format",
-                    "black",
-                    "prettier",
-                    "rust-analyzer",
-                },
-            })
-        end
+    "stevearc/conform.nvim",
+    event = { "BufWritePre" },
+    cmd = { "ConformInfo" },
+    keys = {
+        {
+            "<leader>gf",
+            function()
+                require("conform").format({ async = true, lsp_format = "fallback" })
+            end,
+            mode = { "n", "v" },
+            desc = "Format Code",
+        },
     },
-
-    {
-        "stevearc/conform.nvim",
-        event = { "BufReadPre", "BufNewFile" },
-
-        config = function()
-            local conform = require("conform")
-            conform.setup({
-                formatters_by_ft = {
-                    lua = { "stylua" },
-                    c = { "clang_format" },
-                    cpp = { "clang_format" },
-                    python = { "black" },
-                    javascript = { "prettier" },
-                    html = { "prettier" },
-                    css = { "prettier" },
-                    rust = { "rustfmt" },
-                },
-            })
-
-            vim.keymap.set({ "n", "v" }, "<leader>gf", function()
-                conform.format({ async = true, lsp_fallback = true })
-            end, { desc = "Format Code" })
-        end
-    }
+    opts = {
+        formatters_by_ft = {
+            rust = { "rustfmt" },
+        },
+        format_on_save = function(bufnr)
+            if vim.bo[bufnr].filetype ~= "rust" then
+                return
+            end
+            return { timeout_ms = 500, lsp_format = "fallback" }
+        end,
+    },
 }

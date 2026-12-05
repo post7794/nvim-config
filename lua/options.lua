@@ -5,6 +5,15 @@ local opt = vim.opt
 opt.laststatus = 3
 opt.showmode = false
 opt.undofile = true
+opt.updatetime = 250
+opt.timeoutlen = 300
+
+-- Report even a single-line yank so yy reaches Noice.
+opt.report = 0
+
+-- Search
+opt.ignorecase = true
+opt.smartcase = true
 
 -- Line numbers
 opt.number = true                   -- Display line numbers
@@ -15,6 +24,7 @@ opt.numberwidth = 2                 -- Set min number column width
 opt.cursorline = true               -- Highlight cursor line
 opt.fillchars = { eob = " " }       -- Hide "~" on empty buffer lines
 opt.wrap = false                    -- Disable wrap line
+opt.scrolloff = 5                   -- Keep 5-line vertical margin
 opt.sidescroll = 1                  -- Scroll 1-char horizontally
 opt.sidescrolloff = 5               -- Keep 5-char margin
 opt.signcolumn = "yes"

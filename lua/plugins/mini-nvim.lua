@@ -1,14 +1,13 @@
 return {
     "nvim-mini/mini.nvim",
+    event = { "BufReadPost", "BufNewFile" },
 
     config = function()
         -- Auto pairs
-        local pairs = require("mini.pairs")
-        pairs.setup({})
+        require("mini.pairs").setup({})
 
         -- Surround
-        local surround = require("mini.surround")
-        surround.setup({
+        require("mini.surround").setup({
             mappings = {
                 add = "ys",
                 delete = "ds",
@@ -21,26 +20,20 @@ return {
                 suffix_next = "",
             },
         })
+
+        -- Visual S surrounds the selection; Flash uses lowercase s.
+        vim.keymap.set("x", "S", [[:<C-u>lua MiniSurround.add('visual')<CR>]],
+            { silent = true, desc = "Surround selection" })
+
         -- Move lines/selection (normal & visual: Alt+hjkl)
-        local move = require("mini.move")
-        move.setup({})
+        require("mini.move").setup({})
 
-
-        -- Indent scope animation
-        local indentscope = require("mini.indentscope")
-        indentscope.setup({
+        -- Indent scope highlight (no animation)
+        require("mini.indentscope").setup({
             draw = {
                 animation = function() return 0 end,
             },
-            symbol = "▏",
+            symbol = "▎",
         })
-
-        -- Comment code
-        local comment = require("mini.comment")
-        comment.setup({
-            ignore_blank_line = true,
-        })
-        vim.keymap.set("n", "<leader>/", "gcc", { remap = true, desc = "Toggle Comment (Normal mode)" })    -- Space /
-        vim.keymap.set("v", "<leader>/", "gc", { remap = true, desc = "Toggle Comment (Visual mode)" })     -- Space /
-    end
+    end,
 }

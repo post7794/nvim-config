@@ -1,0 +1,11 @@
+# Machine-local credentials and runtime state do not belong in this repo.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.swp
+*.swo
+Session.vim
+.luarc.json

@@ -5,8 +5,12 @@ return {
     },
 
     config = function()
+        require("oil_workspace").setup()
         require("oil").setup({
             default_file_explorer = true,
+            -- Refresh when programs create/delete files outside Oil.
+            -- Oil pauses automatic refresh while directory edits are unsaved.
+            watch_for_changes = true,
             columns = {
                 "icon",
             },
@@ -15,31 +19,8 @@ return {
             },
             keymaps = {
                 ["<C-s>"] = { "actions.select", opts = { vertical = true } },
-                ["q"] = function()
-                    vim.cmd.close()
-                end,
-                ["<CR>"] = function()
-                    local oil = require("oil")
-                    local entry = oil.get_cursor_entry()
-                    if not entry then
-                        return
-                    end
-                    if entry.type == "directory" then
-                        oil.select()
-                        return
-                    end
-                    local dir = oil.get_current_dir()
-                    if not dir then
-                        return
-                    end
-                    -- Open file in the adjacent window but keep cursor in oil
-                    local oil_win = vim.api.nvim_get_current_win()
-                    vim.cmd.wincmd("l")
-                    if vim.api.nvim_get_current_win() ~= oil_win then
-                        vim.cmd.edit(vim.fn.fnameescape(dir .. entry.name))
-                        vim.fn.win_gotoid(oil_win)
-                    end
-                end,
+                ["q"] = function() require("oil_workspace").close() end,
+                ["<CR>"] = function() require("oil_workspace").select() end,
             },
         })
 
